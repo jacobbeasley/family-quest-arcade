@@ -13,6 +13,24 @@ test("same-origin isolation guard: portal manifest, sw prefix, and unique game s
   assert.ok(sw.includes('const CACHE_PREFIX = "fqa-pwa-"'));
 
   assert.equal(GAMES.length, 13);
+  assert.deepEqual(
+    GAMES.map((g) => g.id),
+    [
+      "click-scroll-quest",
+      "abc-123-dash",
+      "eight-bit-story-quests",
+      "typer-escape-artist",
+      "word-quest-escape",
+      "math-escape-artist",
+      "lab-kitchen-escape",
+      "equation-escape",
+      "logic-code-dojo",
+      "grammar-rhetoric-quest",
+      "hypothesis-heroes",
+      "republic-runners",
+      "pixel-office-academy"
+    ]
+  );
   const keys = GAMES.map((g) => g.storageKey);
   assert.equal(new Set(keys).size, 13, "Every game must have a unique localStorage key!");
   for (const g of GAMES) {

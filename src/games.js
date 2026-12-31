@@ -6,20 +6,20 @@ export const PORTAL_CONFIG = {
 };
 
 export const GAMES = [
-  // Elementary & Family Foundations (Ages 3-12)
+  // Ordered learning progression: Computer Basics → Early Learning → Elementary → Middle/High & GED → Office Suite
   {
-    id: "typer-escape-artist",
-    title: "Typer Escape Artist",
-    ages: "Ages 6–12",
-    category: "reading",
-    badge: "⌨️ Touch Typing",
-    accent: "#2563eb",
-    bg: "#dbeafe",
-    hero: "./assets/sprites/heroes/erica.png",
-    storageKey: "tea_game_state_v1",
-    url: "https://jacobbeasley.github.io/typer-escape-artist/",
-    repo: "https://github.com/jacobbeasley/typer-escape-artist",
-    description: "Outrun silly monsters across 7 themed mazes + infinite 50→120 WPM bonus worlds!"
+    id: "click-scroll-quest",
+    title: "Click & Scroll Quest",
+    ages: "Ages 4–9",
+    category: "little",
+    badge: "🖱️ Computer Basics",
+    accent: "#0284c7",
+    bg: "#e0f2fe",
+    hero: "./assets/sprites/heroes/boaz.png",
+    storageKey: "csq_game_state_v1",
+    url: "https://jacobbeasley.github.io/click-scroll-quest/",
+    repo: "https://github.com/jacobbeasley/click-scroll-quest",
+    description: "Hands-on practice clicking, double-clicking, dragging, scrolling, Space, Backspace & browser UI!"
   },
   {
     id: "abc-123-dash",
@@ -34,6 +34,34 @@ export const GAMES = [
     url: "https://jacobbeasley.github.io/abc-123-dash/",
     repo: "https://github.com/jacobbeasley/abc-123-dash",
     description: "Pre-reader friendly! Built-in voice reads letters A–Z, numbers 1–20, counting & phonics aloud."
+  },
+  {
+    id: "eight-bit-story-quests",
+    title: "8-Bit Story Quests",
+    ages: "Ages 6–10",
+    category: "stories",
+    badge: "📚 30 Storybooks",
+    accent: "#b91c1c",
+    bg: "#fee2e2",
+    hero: "./assets/sprites/heroes/thea.png",
+    storageKey: "sbq_game_state_v1",
+    url: "https://jacobbeasley.github.io/eight-bit-story-quests/",
+    repo: "https://github.com/jacobbeasley/eight-bit-story-quests",
+    description: "30 illustrated Read-Aloud storybooks: Bible Adventures, Classic Legends, American & World History!"
+  },
+  {
+    id: "typer-escape-artist",
+    title: "Typer Escape Artist",
+    ages: "Ages 6–12",
+    category: "reading",
+    badge: "⌨️ Touch Typing",
+    accent: "#2563eb",
+    bg: "#dbeafe",
+    hero: "./assets/sprites/heroes/erica.png",
+    storageKey: "tea_game_state_v1",
+    url: "https://jacobbeasley.github.io/typer-escape-artist/",
+    repo: "https://github.com/jacobbeasley/typer-escape-artist",
+    description: "Outrun silly monsters across 7 themed mazes + infinite 50→120 WPM bonus worlds!"
   },
   {
     id: "word-quest-escape",
@@ -64,20 +92,6 @@ export const GAMES = [
     description: "Counting, +/-20, visual coins & bills, times tables, making change, and intro algebra (x)!"
   },
   {
-    id: "click-scroll-quest",
-    title: "Click & Scroll Quest",
-    ages: "Ages 4–9",
-    category: "little",
-    badge: "🖱️ Computer Basics",
-    accent: "#0284c7",
-    bg: "#e0f2fe",
-    hero: "./assets/sprites/heroes/boaz.png",
-    storageKey: "csq_game_state_v1",
-    url: "https://jacobbeasley.github.io/click-scroll-quest/",
-    repo: "https://github.com/jacobbeasley/click-scroll-quest",
-    description: "Hands-on practice clicking, double-clicking, dragging, scrolling, Space, Backspace & browser UI!"
-  },
-  {
     id: "lab-kitchen-escape",
     title: "Lab & Kitchen Escape",
     ages: "Ages 6–10",
@@ -90,20 +104,6 @@ export const GAMES = [
     url: "https://jacobbeasley.github.io/lab-kitchen-escape/",
     repo: "https://github.com/jacobbeasley/lab-kitchen-escape",
     description: "Explore kitchen measurements, plant & animal biology, human body, kitchen chemistry & space!"
-  },
-  {
-    id: "eight-bit-story-quests",
-    title: "8-Bit Story Quests",
-    ages: "Ages 6–10",
-    category: "stories",
-    badge: "📚 30 Storybooks",
-    accent: "#b91c1c",
-    bg: "#fee2e2",
-    hero: "./assets/sprites/heroes/thea.png",
-    storageKey: "sbq_game_state_v1",
-    url: "https://jacobbeasley.github.io/eight-bit-story-quests/",
-    repo: "https://github.com/jacobbeasley/eight-bit-story-quests",
-    description: "30 illustrated Read-Aloud storybooks: Bible Adventures, Classic Legends, American & World History!"
   },
   // Middle & High School / GED / ACT / SAT Prep (Ages 11-18)
   {
@@ -181,14 +181,14 @@ export const GAMES = [
     title: "Pixel Office Academy",
     ages: "Ages 8–18",
     category: "ged",
-    badge: "💼 Docs, Sheets & Slides",
+    badge: "💼 Docs, Sheets, Slides & Base",
     accent: "#2563eb",
     bg: "#dbeafe",
     hero: "./assets/sprites/heroes/june.png",
     storageKey: "poa_office_state_v1",
     url: "https://jacobbeasley.github.io/pixel-office-academy/",
     repo: "https://github.com/jacobbeasley/pixel-office-academy",
-    description: "Full browser Office Suite (Writer .docx, Sheets .xlsx with formulas & charts, Slides .pptx with drag-and-drop stencils, Print & 15 Guided Missions)!"
+    description: "Full browser Office Suite (Writer .docx, Sheets .xlsx with formulas & pivots, Slides .pptx, Base SQL + Dashboards & 20 Guided Missions)!"
   }
 ];
 
