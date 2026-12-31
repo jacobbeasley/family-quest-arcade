@@ -93,6 +93,10 @@ function render() {
         })
         .join("")}
     </div>
+    <footer class="no-print" style="margin-top:16px;padding:10px 12px;text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);">
+      Open Source (Apache-2.0) · © 2026 Jacob Beasley ·
+      <a href="https://github.com/jacobbeasley/family-quest-arcade" target="_blank" rel="noopener" style="color:var(--ink);font-weight:900;">🐙 GitHub Repo</a>
+    </footer>
   `;
 
   appEl.querySelector("#btnOpenTrophyRoom")?.addEventListener("click", () => {
