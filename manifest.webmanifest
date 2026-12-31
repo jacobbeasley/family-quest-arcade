@@ -1,0 +1,17 @@
+{
+  "id": "/family-quest-arcade/",
+  "name": "Family Quest Arcade",
+  "short_name": "Family Arcade",
+  "description": "8-bit family learning arcade launching all 7 standalone kids RPG games: Typing, ABCs, Reading, Math, Computer Basics, Science & Stories!",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f0e1",
+  "theme_color": "#1b2a4a",
+  "icons": [
+    { "src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
