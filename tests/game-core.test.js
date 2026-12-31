@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { PORTAL_CONFIG, GAMES, readFamilyStars } from "../src/games.js";
+import { aggregateFamilyAnalytics, exportAnalyticsCsv, LEDGER_KEY, OFFICE_OWNER_KEY } from "../src/analytics.js";
 
 test("same-origin isolation guard: portal manifest, sw prefix, and unique game storage keys", () => {
   assert.equal(PORTAL_CONFIG.storageKey, "fqa_portal_v1");
@@ -50,4 +51,55 @@ test("readFamilyStars aggregates stars safely across all 7 games without mutatin
   assert.equal(res.perGame["typer-escape-artist"], 12);
   assert.equal(res.perGame["abc-123-dash"], 12);
   assert.equal(res.perGame["eight-bit-story-quests"], 9);
+});
+
+test("aggregateFamilyAnalytics merges players case-insensitively, backfills legacy stars, computes badges & CSV", () => {
+  const todayIso = new Date().toISOString();
+  const map = new Map([
+    [
+      "tea_game_state_v1",
+      JSON.stringify({
+        profiles: [
+          { name: "Erica", heroId: "erica", totalStars: 22, bestWpm: 34.5, updatedAt: todayIso, levels: { nursery: { completed: true, clearedMonsterIds: ["m1", "m2"] } } }
+        ]
+      })
+    ],
+    [
+      "mea_game_state_v1",
+      JSON.stringify({
+        profiles: [
+          { name: "erica", heroId: "erica", totalStars: 14, updatedAt: todayIso, levels: { counting: { completed: true, clearedMonsterIds: ["m1"] } } },
+          { name: "Boaz", heroId: "boaz", totalStars: 12, updatedAt: todayIso, levels: { counting: { completed: false, clearedMonsterIds: ["m1"] } } }
+        ]
+      })
+    ],
+    [
+      "poa_office_state_v1",
+      JSON.stringify({
+        completedMissionIds: ["w1", "w2", "w3", "w4", "w5"],
+        profiles: [{ id: "office_learner", name: "Office Explorer", totalStars: 10 }]
+      })
+    ],
+    [OFFICE_OWNER_KEY, "Erica"],
+    [
+      LEDGER_KEY,
+      JSON.stringify([
+        { ts: todayIso, player: "Erica", heroId: "erica", gameId: "typer-escape-artist", delta: 5, activity: "World: nursery" }
+      ])
+    ]
+  ]);
+  const mockStore = { getItem: (k) => (map.has(k) ? map.get(k) : null) };
+  const analytics = aggregateFamilyAnalytics(mockStore);
+
+  assert.equal(analytics.grandTotal, 58); // 22 + 14 + 10 (Erica) + 12 (Boaz)
+  assert.equal(analytics.players.length, 2);
+  assert.equal(analytics.players[0].name, "Erica");
+  assert.equal(analytics.players[0].totalStars, 46);
+  assert.equal(analytics.players[0].gamesPlayedCount, 3);
+  assert.ok(analytics.players[0].badges.some((b) => b.name === "Speed Typist"));
+  assert.ok(analytics.players[0].badges.some((b) => b.name === "Office Pro"));
+  assert.ok(analytics.timeline.activeDays >= 1);
+
+  const csv = exportAnalyticsCsv(analytics, "erica");
+  assert.ok(csv.includes("Erica") && csv.includes("Typer Escape Artist") && !csv.includes("Boaz"));
 });

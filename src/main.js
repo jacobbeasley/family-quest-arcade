@@ -1,16 +1,28 @@
 import { GAMES, readFamilyStars } from "./games.js";
+import { renderTrophyRoom } from "./trophy-room.js";
 import { initPwa, isRunningAsPwa, canShowMobileInstallButton, hasNativeInstallPrompt, triggerPwaInstall, onPwaStateChange } from "./pwa.js";
 
 initPwa();
 
 const appEl = document.getElementById("app");
 let activeFilter = "all";
+let viewMode = "arcade"; // arcade | trophy
+let selectedPlayerKey = "all";
 
 function esc(s) {
   return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 function render() {
+  if (viewMode === "trophy") {
+    renderTrophyRoom(appEl, {
+      selectedPlayerKey,
+      onSelectPlayer: (key) => { selectedPlayerKey = key; render(); },
+      onBack: () => { viewMode = "arcade"; render(); }
+    });
+    return;
+  }
+
   const { grandTotal, perGame } = readFamilyStars();
   const visibleGames = activeFilter === "all" ? GAMES : GAMES.filter((g) => g.category === activeFilter);
 
@@ -20,7 +32,9 @@ function render() {
         <span class="hud-title">🕹️ FAMILY QUEST ARCADE</span>
       </div>
       <div class="hud-group">
-        <span class="hud-pill hud-star-pill" title="Total Stars across all 7 games in this browser">★ ${grandTotal} FAMILY STARS</span>
+        <button type="button" class="hud-pill hud-star-pill hud-star-btn" id="btnOpenTrophyRoom" title="Open Family Star Trophy Room & Printable Scorecards">
+          ★ ${grandTotal} FAMILY STARS ▸
+        </button>
       </div>
     </div>
 
@@ -80,6 +94,12 @@ function render() {
         .join("")}
     </div>
   `;
+
+  appEl.querySelector("#btnOpenTrophyRoom")?.addEventListener("click", () => {
+    viewMode = "trophy";
+    selectedPlayerKey = "all";
+    render();
+  });
 
   appEl.querySelectorAll("[data-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
