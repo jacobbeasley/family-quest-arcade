@@ -175,6 +175,20 @@ export const GAMES = [
     url: "https://jacobbeasley.github.io/republic-runners/",
     repo: "https://github.com/jacobbeasley/republic-runners",
     description: "U.S. Constitution, primary sources, U.S. History, world geography, supply/demand & compound interest!"
+  },
+  {
+    id: "pixel-office-academy",
+    title: "Pixel Office Academy",
+    ages: "Ages 8–18",
+    category: "ged",
+    badge: "💼 Docs, Sheets & Slides",
+    accent: "#2563eb",
+    bg: "#dbeafe",
+    hero: "./assets/sprites/heroes/june.png",
+    storageKey: "poa_office_state_v1",
+    url: "https://jacobbeasley.github.io/pixel-office-academy/",
+    repo: "https://github.com/jacobbeasley/pixel-office-academy",
+    description: "Full browser Office Suite (Writer .docx, Sheets .xlsx with formulas & charts, Slides .pptx with drag-and-drop stencils, Print & 15 Guided Missions)!"
   }
 ];
 

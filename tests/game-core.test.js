@@ -12,9 +12,9 @@ test("same-origin isolation guard: portal manifest, sw prefix, and unique game s
   const sw = fs.readFileSync(path.resolve("sw.js"), "utf8");
   assert.ok(sw.includes('const CACHE_PREFIX = "fqa-pwa-"'));
 
-  assert.equal(GAMES.length, 12);
+  assert.equal(GAMES.length, 13);
   const keys = GAMES.map((g) => g.storageKey);
-  assert.equal(new Set(keys).size, 12, "Every game must have a unique localStorage key!");
+  assert.equal(new Set(keys).size, 13, "Every game must have a unique localStorage key!");
   for (const g of GAMES) {
     assert.ok(fs.existsSync(path.resolve(g.hero)), `Missing hero icon ${g.hero}`);
   }
