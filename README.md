@@ -1,5 +1,7 @@
 # Family Quest Arcade 🕹️⭐
 
+![Gameplay Demo](./assets/demo.gif)
+
 A retro 8-bit family learning arcade portal linking all **7 standalone, share-nothing offline PWAs** — plus a read-only **Total Family Stars** counter across all games!
 
 **[▶ Open Family Quest Arcade](https://jacobbeasley.github.io/family-quest-arcade/)**
