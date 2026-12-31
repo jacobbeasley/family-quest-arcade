@@ -6,6 +6,7 @@ export const PORTAL_CONFIG = {
 };
 
 export const GAMES = [
+  // Elementary & Family Foundations (Ages 3-12)
   {
     id: "typer-escape-artist",
     title: "Typer Escape Artist",
@@ -103,12 +104,80 @@ export const GAMES = [
     url: "https://jacobbeasley.github.io/eight-bit-story-quests/",
     repo: "https://github.com/jacobbeasley/eight-bit-story-quests",
     description: "30 illustrated Read-Aloud storybooks: Bible Adventures, Classic Legends, American & World History!"
+  },
+  // Middle & High School / GED / ACT / SAT Prep (Ages 11-18)
+  {
+    id: "equation-escape",
+    title: "Equation Escape",
+    ages: "Ages 11–18",
+    category: "ged",
+    badge: "📐 GED/ACT/SAT Math",
+    accent: "#4f46e5",
+    bg: "#e0e7ff",
+    hero: "./assets/sprites/heroes/ava.png",
+    storageKey: "eqe_game_state_v1",
+    url: "https://jacobbeasley.github.io/equation-escape/",
+    repo: "https://github.com/jacobbeasley/equation-escape",
+    description: "Ratios, PEMDAS, live SVG slope graphs (y=mx+b), quadratics, Pythagorean geometry & statistics!"
+  },
+  {
+    id: "logic-code-dojo",
+    title: "Logic & Code Dojo",
+    ages: "Ages 11–18",
+    category: "ged",
+    badge: "🥋 Scratch Block Coding",
+    accent: "#0f766e",
+    bg: "#ccfbf1",
+    hero: "./assets/sprites/heroes/jacob.png",
+    storageKey: "lcd_game_state_v1",
+    url: "https://jacobbeasley.github.io/logic-code-dojo/",
+    repo: "https://github.com/jacobbeasley/logic-code-dojo",
+    description: "Snap Scratch-style drag-and-drop code blocks to solve 14 loop, if-else, debugging & function puzzles!"
+  },
+  {
+    id: "grammar-rhetoric-quest",
+    title: "Grammar & Rhetoric Quest",
+    ages: "Ages 11–18",
+    category: "ged",
+    badge: "📰 GED RLA / ACT Eng",
+    accent: "#be185d",
+    bg: "#fce7f3",
+    hero: "./assets/sprites/heroes/jennifer.png",
+    storageKey: "grq_game_state_v1",
+    url: "https://jacobbeasley.github.io/grammar-rhetoric-quest/",
+    repo: "https://github.com/jacobbeasley/grammar-rhetoric-quest",
+    description: "SAT/ACT punctuation, word roots, reading evidence, logical fallacies & persuasive essay structure!"
+  },
+  {
+    id: "hypothesis-heroes",
+    title: "Hypothesis Heroes",
+    ages: "Ages 11–18",
+    category: "ged",
+    badge: "🔬 GED/ACT Science",
+    accent: "#0891b2",
+    bg: "#cffafe",
+    hero: "./assets/sprites/heroes/shelby.png",
+    storageKey: "hph_game_state_v1",
+    url: "https://jacobbeasley.github.io/hypothesis-heroes/",
+    repo: "https://github.com/jacobbeasley/hypothesis-heroes",
+    description: "Live SVG lab charts, Punnett squares, pH & reactions, Newton's Laws & conflicting scientist passages!"
+  },
+  {
+    id: "republic-runners",
+    title: "Republic Runners",
+    ages: "Ages 11–18",
+    category: "ged",
+    badge: "🏛️ GED Civics & Econ",
+    accent: "#1e3a8a",
+    bg: "#dbeafe",
+    hero: "./assets/sprites/heroes/tesca.png",
+    storageKey: "rpr_game_state_v1",
+    url: "https://jacobbeasley.github.io/republic-runners/",
+    repo: "https://github.com/jacobbeasley/republic-runners",
+    description: "U.S. Constitution, primary sources, U.S. History, world geography, supply/demand & compound interest!"
   }
 ];
 
-/**
- * Safely reads stars from all 7 standalone games' localStorage keys (strictly read-only!).
- */
 export function readFamilyStars(storage = typeof globalThis !== "undefined" ? globalThis.localStorage : null) {
   let grandTotal = 0;
   const perGame = {};

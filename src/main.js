@@ -28,11 +28,12 @@ function render() {
       <h1 class="game-logo">★ FAMILY QUEST ARCADE ★</h1>
       <p class="game-tagline">Pick an 8-bit adventure cartridge! Every game works offline, saves its own profiles, and can be installed as its own app!</p>
       <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px;">
-        <button type="button" class="btn btn-sm${activeFilter === "all" ? " btn-primary" : ""}" data-filter="all">🕹️ All 7 Games</button>
+        <button type="button" class="btn btn-sm${activeFilter === "all" ? " btn-primary" : ""}" data-filter="all">🕹️ All ${GAMES.length} Games</button>
         <button type="button" class="btn btn-sm${activeFilter === "little" ? " btn-primary" : ""}" data-filter="little">🧸 Little Kids (3–6)</button>
         <button type="button" class="btn btn-sm${activeFilter === "reading" ? " btn-primary" : ""}" data-filter="reading">📖 Reading & Typing</button>
-        <button type="button" class="btn btn-sm${activeFilter === "stem" ? " btn-primary" : ""}" data-filter="stem">🧪 Math & Science</button>
+        <button type="button" class="btn btn-sm${activeFilter === "stem" ? " btn-primary" : ""}" data-filter="stem">🧪 Elem Math & Sci</button>
         <button type="button" class="btn btn-sm${activeFilter === "stories" ? " btn-primary" : ""}" data-filter="stories">📚 Storybooks</button>
+        <button type="button" class="btn btn-sm${activeFilter === "ged" ? " btn-primary" : ""}" data-filter="ged">🎓 Middle/High & GED (11–18)</button>
       </div>
       ${
         canShowMobileInstallButton()
