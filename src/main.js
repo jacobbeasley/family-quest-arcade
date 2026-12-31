@@ -1,5 +1,5 @@
 import { GAMES, readFamilyStars } from "./games.js";
-import { initPwa, canShowMobileInstallButton, hasNativeInstallPrompt, triggerPwaInstall, onPwaStateChange } from "./pwa.js";
+import { initPwa, isRunningAsPwa, canShowMobileInstallButton, hasNativeInstallPrompt, triggerPwaInstall, onPwaStateChange } from "./pwa.js";
 
 initPwa();
 
@@ -67,7 +67,7 @@ function render() {
                 <p style="font-size:13px;color:var(--ink-muted);margin:0;line-height:1.45;">${esc(g.description)}</p>
               </div>
               <div style="display:flex;gap:8px;align-items:center;margin-top:4px;">
-                <a class="btn btn-primary" href="${g.url}" style="flex:1;justify-content:center;text-decoration:none;font-size:14px;">
+                <a class="btn btn-primary" href="${g.url}${isRunningAsPwa() ? "?from=arcade" : ""}" style="flex:1;justify-content:center;text-decoration:none;font-size:14px;">
                   ▶ PLAY NOW
                 </a>
                 <a class="btn btn-sm" href="${g.repo}" target="_blank" rel="noopener" style="text-decoration:none;" title="GitHub Repository">
