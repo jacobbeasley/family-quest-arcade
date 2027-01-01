@@ -19,7 +19,7 @@ Want to install **every single game** on an Android phone or tablet (including o
 |---|---|---|---|---|
 | 1 | **Click & Scroll Quest** | 4–9 | Clicking, Dragging, Scrolling, Space & Backspace | [Play](https://jacobbeasley.github.io/click-scroll-quest/) |
 | 2 | **ABC & 123 Dash** | 3–6 | Letters, Numbers & Phonics (Voice Read-Aloud) | [Play](https://jacobbeasley.github.io/abc-123-dash/) |
-| 3 | **8-Bit Story Quests** | 6–10 | 30 Illustrated Bible, Legends & History Storybooks (364 Chapters) | [Play](https://jacobbeasley.github.io/eight-bit-story-quests/) |
+| 3 | **8-Bit Story Quests** | 6–10 | 66 Illustrated Bible, Legends & History Storybooks (753 Chapters) | [Play](https://jacobbeasley.github.io/eight-bit-story-quests/) |
 | 4 | **Typer Escape Artist** | 6–12 | Touch Typing (3 → 120 WPM) | [Play](https://jacobbeasley.github.io/typer-escape-artist/) |
 | 5 | **Word Quest Escape** | 4–8 | Phonics, Sight Words & Reading Comprehension | [Play](https://jacobbeasley.github.io/word-quest-escape/) |
 | 6 | **Math Escape Artist** | 5–10 | Arithmetic, Coin/Bill Counting & Intro Algebra | [Play](https://jacobbeasley.github.io/math-escape-artist/) |

@@ -40,14 +40,14 @@ export const GAMES = [
     title: "8-Bit Story Quests",
     ages: "Ages 6–10",
     category: "stories",
-    badge: "📚 30 Storybooks",
+    badge: "📚 66 Storybooks",
     accent: "#b91c1c",
     bg: "#fee2e2",
     hero: "./assets/sprites/heroes/thea.png",
     storageKey: "sbq_game_state_v1",
     url: "https://jacobbeasley.github.io/eight-bit-story-quests/",
     repo: "https://github.com/jacobbeasley/eight-bit-story-quests",
-    description: "30 illustrated Read-Aloud storybooks: Bible Adventures, Classic Legends, American & World History!"
+    description: "66 illustrated Read-Aloud storybooks: Bible Adventures, Classic Legends, American & World History!"
   },
   {
     id: "typer-escape-artist",
