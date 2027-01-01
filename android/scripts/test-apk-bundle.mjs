@@ -44,7 +44,7 @@ for k, v in manifest.items():
     assert ("assets/www/" + v) in names, f"Broken dedup ref: {k} -> {v}"
 print(f"APK ZIP OK: {len(names)} entries, {len(manifest)} deduplicated mappings verified!")
 `;
-  execFileSync("python", ["-c", pyCheck, APK_PATH], { stdio: "inherit" });
+  execFileSync(process.platform === "win32" ? "python" : "python3", ["-c", pyCheck, APK_PATH], { stdio: "inherit" });
 
   // Mirror LocalAssetServer.java logic over HTTP and test all 14 apps + Range MP3 streaming
   const manifest = JSON.parse(fs.readFileSync(path.join(WWW_DIR, "_manifest.json"), "utf8"));

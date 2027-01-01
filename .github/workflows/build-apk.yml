@@ -26,6 +26,9 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Install ffmpeg for compact 64k chiptune MP3 compression
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+
       - name: Clone & build all 13 sibling arcade repos
         run: |
           npm run build
