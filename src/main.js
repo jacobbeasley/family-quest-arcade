@@ -50,13 +50,14 @@ function render() {
         <button type="button" class="btn btn-sm${activeFilter === "stories" ? " btn-primary" : ""}" data-filter="stories">📚 Storybooks</button>
         <button type="button" class="btn btn-sm${activeFilter === "ged" ? " btn-primary" : ""}" data-filter="ged">🎓 Middle/High & GED (11–18)</button>
       </div>
-      ${
-        canShowMobileInstallButton()
-          ? `<div style="margin-top:12px;display:flex;justify-content:center;">
-               <button type="button" class="btn btn-gold btn-sm" id="btnInstallPortal">📲 Install Arcade Portal</button>
-             </div>`
-          : ""
-      }
+      <div style="margin-top:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+        ${
+          canShowMobileInstallButton()
+            ? `<button type="button" class="btn btn-gold btn-sm" id="btnInstallPortal">📲 Install Arcade Portal</button>`
+            : ""
+        }
+        <a class="btn btn-sm" id="btnDownloadApk" href="https://github.com/jacobbeasley/family-quest-arcade/releases/latest/download/family-quest-arcade-offline.apk" style="text-decoration:none;">🤖 Download Offline Android APK (All 13 Games)</a>
+      </div>
     </div>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px;">

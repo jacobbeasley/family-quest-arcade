@@ -1,0 +1,96 @@
+name: Build & Release Offline Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout family-quest-arcade
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Clone & build all 13 sibling arcade repos
+        run: |
+          npm run build
+          mkdir -p ../sibling-repos
+          REPOS=(
+            click-scroll-quest
+            abc-123-dash
+            eight-bit-story-quests
+            typer-escape-artist
+            word-quest-escape
+            math-escape-artist
+            lab-kitchen-escape
+            equation-escape
+            logic-code-dojo
+            grammar-rhetoric-quest
+            hypothesis-heroes
+            republic-runners
+            pixel-office-academy
+          )
+          for repo in "${REPOS[@]}"; do
+            echo "=== Cloning & building $repo ==="
+            git clone --depth 1 "https://github.com/jacobbeasley/${repo}.git" "../sibling-repos/${repo}"
+            (cd "../sibling-repos/${repo}" && npm run build)
+          done
+
+      - name: Bundle all 14 apps (deduplicated + compressed), build signed APK & verify
+        env:
+          REPOS_DIR: ${{ github.workspace }}/../sibling-repos
+          APK_VERSION_CODE: ${{ github.run_number }}
+          APK_VERSION_NAME: 1.0.${{ github.run_number }}
+        run: |
+          node android/scripts/bundle-www.mjs
+          node android/scripts/build-apk.mjs
+          node android/scripts/test-apk-bundle.mjs
+
+      - name: Clean up old releases & publish rolling 'latest' APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK="android/build/family-quest-arcade-offline.apk"
+          SIZE_MB=$(du -m "$APK" | cut -f1)
+          # Delete any older non-'latest' releases & tags so only the single latest APK is kept
+          for tag in $(gh release list --limit 100 --json tagName --jq '.[].tagName'); do
+            if [ "$tag" != "latest" ]; then
+              echo "Cleaning up old release: $tag"
+              gh release delete "$tag" --yes --cleanup-tag || true
+            fi
+          done
+
+          NOTES="100% offline Android APK bundling the **Family Quest Arcade** portal and all **13 standalone 8-bit educational games** (Android 5.0 Lollipop / API 21+ compatible, native offline Text-to-Speech bridge, shared Family Star Trophy Room).
+
+          - **Build:** #${GITHUB_RUN_NUMBER} (\`${GITHUB_SHA:0:7}\`)
+          - **Size:** ~${SIZE_MB} MB
+          - **Install:** Download \`family-quest-arcade-offline.apk\` on your Android phone/tablet and tap to install (enable *Install unknown apps* if prompted)."
+
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest "$APK" --clobber
+            gh release edit latest --title "Family Quest Arcade — Offline Android APK (Latest)" --notes "$NOTES"
+          else
+            gh release create latest "$APK" \
+              --title "Family Quest Arcade — Offline Android APK (Latest)" \
+              --notes "$NOTES" \
+              --latest
+          fi
+
+      - name: Clean up temporary build files on runner
+        if: always()
+        run: rm -rf android/build ../sibling-repos
