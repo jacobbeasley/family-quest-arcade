@@ -5,6 +5,7 @@ import { initPwa, isRunningAsPwa, canShowMobileInstallButton, hasNativeInstallPr
 initPwa();
 
 const appEl = document.getElementById("app");
+const modalRoot = document.getElementById("modalRoot");
 let activeFilter = "all";
 let viewMode = "arcade"; // arcade | trophy
 let selectedPlayerKey = "all";
@@ -116,7 +117,39 @@ function render() {
     if (hasNativeInstallPrompt()) {
       await triggerPwaInstall();
       render();
+    } else {
+      openIosInstallModal();
     }
+  });
+}
+
+function openIosInstallModal() {
+  if (!modalRoot) return;
+  modalRoot.innerHTML = `
+    <div class="modal-backdrop" id="iosInstallBackdrop">
+      <div class="modal-card" style="max-width:420px;text-align:center;">
+        <h2 style="font-family:var(--font-mono);margin:0 0 8px;">📲 Install Family Quest Arcade</h2>
+        <p style="font-size:14px;color:var(--ink-muted);line-height:1.5;margin:0 0 12px;">
+          To add this arcade to your Home Screen on iPhone or iPad:
+        </p>
+        <div class="pixel-panel-soft" style="padding:12px;font-family:var(--font-mono);font-size:13.5px;font-weight:900;margin-bottom:14px;">
+          Tap Share (⎋) → Add to Home Screen
+        </div>
+        <button type="button" class="btn btn-primary" id="btnCloseIosInstall">Got it! ✓</button>
+      </div>
+    </div>
+  `;
+  const close = () => {
+    modalRoot.innerHTML = "";
+    window.removeEventListener("keydown", onEsc);
+  };
+  const onEsc = (e) => {
+    if (e.key === "Escape") close();
+  };
+  window.addEventListener("keydown", onEsc);
+  modalRoot.querySelector("#btnCloseIosInstall")?.addEventListener("click", close);
+  modalRoot.querySelector("#iosInstallBackdrop")?.addEventListener("click", (e) => {
+    if (e.target.id === "iosInstallBackdrop") close();
   });
 }
 

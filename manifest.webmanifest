@@ -2,7 +2,7 @@
   "id": "/family-quest-arcade/",
   "name": "Family Quest Arcade",
   "short_name": "Family Arcade",
-  "description": "8-bit family learning arcade launching all 7 standalone kids RPG games: Typing, ABCs, Reading, Math, Computer Basics, Science & Stories!",
+  "description": "8-bit family learning arcade launching all 13 standalone kids & teen RPG games: Typing, ABCs, Reading, Math, Computer Basics, Science, Stories, Coding, GED Prep & Office Suite!",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
