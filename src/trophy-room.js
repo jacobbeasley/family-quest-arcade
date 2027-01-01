@@ -190,7 +190,7 @@ function renderPlayerScorecard(player, data) {
               ? `<div class="no-print" style="margin-top:10px;padding-top:8px;border-top:2px dashed #cbd5e1;">
                    <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:900;color:var(--ink-muted);margin-bottom:5px;">✨ Next Quests to Try:</div>
                    <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                     ${unplayed.slice(0, 5).map((g) => `<a href="${g.url}" class="btn btn-sm" style="text-decoration:none;font-size:11px;padding:3px 7px;">${g.badge}</a>`).join("")}
+                     ${unplayed.slice(0, 5).map((g) => `<a href="${g.url}${window.matchMedia?.("(display-mode: standalone)").matches ? "?from=arcade" : ""}" class="btn btn-sm" style="text-decoration:none;font-size:11px;padding:3px 7px;">${g.badge}</a>`).join("")}
                    </div>
                  </div>`
               : ""
